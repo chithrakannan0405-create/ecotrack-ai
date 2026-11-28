@@ -1,0 +1,17 @@
+{
+  "name": "EcoTrack AI",
+  "short_name": "EcoTrack",
+  "description": "Smart waste reporting and collection intelligence",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f6f4",
+  "theme_color": "#168552",
+  "icons": [
+    {
+      "src": "/static/icons/ecotrack.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
