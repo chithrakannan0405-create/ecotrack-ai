@@ -3,11 +3,9 @@
 import argparse
 import os
 from pathlib import Path
-from app import create_app
+from app import app
 from app.db import init_sqlite_db
 from database.seed_helper import seed_sample_data
-
-app = create_app()
 
 
 def main() -> None:

@@ -78,3 +78,6 @@ def create_app(test_config: dict | None = None) -> Flask:
         return jsonify({"error": "An unexpected server error occurred."}), 500
 
     return app
+
+
+app = create_app()
