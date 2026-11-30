@@ -13,6 +13,8 @@ from app.routes.collection_routes import collection_bp
 from app.routes.dashboard_routes import dashboard_bp
 from app.routes.report_routes import report_bp
 from app.services.classifier import WasteClassifierService
+from app.db import init_sqlite_db
+from database.seed_helper import seed_sample_data
 
 
 def create_app(test_config: dict | None = None) -> Flask:
@@ -24,6 +26,15 @@ def create_app(test_config: dict | None = None) -> Flask:
         app.config.update(test_config)
         if "MAX_CONTENT_LENGTH_MB" in test_config and "MAX_CONTENT_LENGTH" not in test_config:
             app.config["MAX_CONTENT_LENGTH"] = int(test_config["MAX_CONTENT_LENGTH_MB"]) * 1024 * 1024
+
+    if app.config["DB_BACKEND"] == "sqlite":
+        sqlite_path = Path(app.config["SQLITE_PATH"])
+        if not sqlite_path.exists() or sqlite_path.stat().st_size == 0:
+            schema_path = Path(__file__).resolve().parent.parent / "database" / "sqlite_schema.sql"
+            with app.app_context():
+                init_sqlite_db(schema_path)
+                seed_sample_data()
+                close_db()
 
     Path(app.config["UPLOAD_FOLDER"]).mkdir(parents=True, exist_ok=True)
 

@@ -56,6 +56,19 @@
     document.getElementById("auth-alert").classList.add("hidden");
   }
 
+  function setAuthSubmitting(form, submitting, label) {
+    const button = form.querySelector('button[type="submit"]');
+    if (!button) return;
+    button.disabled = submitting;
+    button.setAttribute("aria-busy", String(submitting));
+    if (!submitting) {
+      button.textContent = button.dataset.defaultLabel;
+      return;
+    }
+    button.dataset.defaultLabel = button.textContent;
+    button.textContent = label;
+  }
+
   function updateRoleVisibility() {
     const role = state.user?.role || "citizen";
     document.querySelectorAll(".role-staff").forEach((el) => {
@@ -869,6 +882,8 @@
     document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       clearAuthAlert();
+      const form = e.currentTarget;
+      setAuthSubmitting(form, true, "Signing in...");
       try {
         const res = await EcoApi.login({
           email: document.getElementById("login-email").value.trim(),
@@ -878,12 +893,16 @@
         enterApp(res.user);
       } catch (err) {
         showAuthAlert(err.message, "error");
+      } finally {
+        setAuthSubmitting(form, false);
       }
     });
 
     document.getElementById("register-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       clearAuthAlert();
+      const form = e.currentTarget;
+      setAuthSubmitting(form, true, "Creating account...");
       try {
         const res = await EcoApi.register({
           full_name: document.getElementById("reg-name").value.trim(),
@@ -894,6 +913,8 @@
         enterApp(res.user);
       } catch (err) {
         showAuthAlert(err.message, "error");
+      } finally {
+        setAuthSubmitting(form, false);
       }
     });
 
