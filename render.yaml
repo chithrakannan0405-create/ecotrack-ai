@@ -3,4 +3,15 @@ services:
     name: ecotrack-ai
     runtime: python
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn -w 4 -b 0.0.0.0:$PORT run:app
+    startCommand: gunicorn --preload -w 4 -b 0.0.0.0:$PORT run:app
+    disk:
+      name: ecotrack-data
+      mountPath: /opt/render/project/src/instance
+      sizeGB: 1
+    envVars:
+      - key: DB_BACKEND
+        value: sqlite
+      - key: SQLITE_PATH
+        value: /opt/render/project/src/instance/ecotrack_dev.db
+      - key: SECRET_KEY
+        generateValue: true
