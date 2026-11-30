@@ -4,6 +4,11 @@ services:
     runtime: python
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn --preload -w 4 -b 0.0.0.0:$PORT run:app
+    ipAllowList:
+      - source: 74.220.48.0/24
+        description: Approved client network
+      - source: 74.220.56.0/24
+        description: Approved client network
     disk:
       name: ecotrack-data
       mountPath: /opt/render/project/src/instance

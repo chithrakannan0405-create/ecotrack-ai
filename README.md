@@ -100,7 +100,7 @@ When `ml/models/ecotrack_mobilenetv2.keras` and `ml/models/class_labels.json` ex
 
 ### 5. Run the Application
 
-The Render Blueprint in `render.yaml` uses SQLite on a persistent disk and generates a secret key. The first deployment initializes the database and seeds the demo accounts. For other production hosts, configure a persistent database and set the matching `DB_BACKEND` and connection variables.
+The Render Blueprint in `render.yaml` uses SQLite on a persistent disk, generates a secret key, and restricts inbound access to the configured IP ranges. The IP allowlist requires a Render Scale or Enterprise workspace. The first deployment initializes the database and seeds the demo accounts. For other production hosts, configure a persistent database and set the matching `DB_BACKEND` and connection variables.
 
 Development server:
 
